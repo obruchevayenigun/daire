@@ -1,5 +1,5 @@
 // Keeps the program files on the device so that it opens without a connection. Records and drawings are kept by the program itself.
-const C='daire-53acf2b824',F=['./','app.js?v=13eca2771f']
+const C='daire-67afb1d5d0',F=['./','app.js?v=e0884c901f']
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())))
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('daire-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())))
 let slow=0
